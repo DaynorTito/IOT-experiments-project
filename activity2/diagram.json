@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "DAYNOR ABEL TITO CONDORI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -185.4, "left": 223.6, "attrs": {} },
+    { "type": "wokwi-arduino-nano", "id": "nano", "top": -120, "left": 18.7, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -285.4,
+      "left": 229.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 35.2,
+      "left": 293.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "nano:GND.1", "bb1:bn.1", "black", [ "v0" ] ],
+    [ "nano:5V", "bb1:bp.1", "red", [ "v57.6" ] ],
+    [ "bb1:bn.4", "lcd1:GND", "green", [ "v0" ] ],
+    [ "bb1:bp.3", "lcd1:VCC", "green", [ "v0" ] ],
+    [ "bb1:bp.25", "bb1:tp.25", "green", [ "v0" ] ],
+    [ "bb1:tn.24", "bb1:bn.25", "green", [ "v0" ] ],
+    [ "ntc1:VCC", "bb1:tp.21", "red", [ "h0" ] ],
+    [ "ntc1:GND", "bb1:tn.22", "black", [ "h0" ] ],
+    [ "nano:A0", "bb1:14t.a", "green", [ "v0" ] ],
+    [ "ntc1:OUT", "bb1:14t.d", "green", [ "h0" ] ],
+    [ "lcd1:SDA", "nano:A4", "green", [ "h0" ] ],
+    [ "lcd1:SCL", "nano:A5", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
