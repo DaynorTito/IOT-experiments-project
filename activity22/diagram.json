@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "DAYNOR ABEL TITO CONDORI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -12.6, "left": 127.6, "attrs": {} },
+    { "type": "board-esp32-s2-devkitm-1", "id": "esp", "top": 14.89, "left": -5.03, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -57.3, "left": 234.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "bb1:tp.1", "green", [ "v0" ] ],
+    [ "esp:GND.2", "bb1:tn.1", "black", [ "v-28.8", "h75.2" ] ],
+    [ "esp:15", "bb1:12b.j", "green", [ "h115.2", "v-115.2" ] ],
+    [ "bb1:12b.f", "bb1:12t.e", "green", [ "v-28.8" ] ],
+    [ "dht1:VCC", "bb1:11t.c", "", [ "$bb" ] ],
+    [ "dht1:SDA", "bb1:12t.c", "", [ "$bb" ] ],
+    [ "dht1:NC", "bb1:13t.c", "", [ "$bb" ] ],
+    [ "dht1:GND", "bb1:14t.c", "", [ "$bb" ] ],
+    [ "bb1:tp.6", "bb1:11t.d", "green", [ "v0" ] ],
+    [ "bb1:tn.13", "bb1:14t.d", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
