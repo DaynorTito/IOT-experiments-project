@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Fernando Pinto Villarroel",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -33.56, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -232.4, "left": -484, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 159.6,
+      "left": 273,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 255.6,
+      "left": 263,
+      "attrs": { "color": "limegreen", "flip": "" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 170.8, "left": 364.8, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 263.45,
+      "left": 142.6,
+      "rotate": 180,
+      "attrs": { "value": "330000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 157.85,
+      "left": 171.4,
+      "rotate": 180,
+      "attrs": { "value": "330000" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": 352,
+      "left": 120.8,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:VCC", "esp:5V", "limegreen", [ "h-211.2", "v422.5" ] ],
+    [ "lcd1:GND", "esp:GND.1", "limegreen", [ "h-192", "v384" ] ],
+    [ "lcd1:SDA", "esp:21", "limegreen", [ "h-38.4", "v288.2" ] ],
+    [ "lcd1:SCL", "esp:22", "limegreen", [ "h-19.2", "v249.9" ] ],
+    [ "keypad1:R1", "esp:13", "purple", [ "v0" ] ],
+    [ "keypad1:R2", "esp:12", "purple", [ "v0" ] ],
+    [ "keypad1:R3", "esp:14", "purple", [ "v0" ] ],
+    [ "keypad1:R4", "esp:27", "purple", [ "v0" ] ],
+    [ "keypad1:C1", "esp:26", "purple", [ "v0" ] ],
+    [ "keypad1:C2", "esp:25", "purple", [ "v0" ] ],
+    [ "keypad1:C3", "esp:33", "purple", [ "v0" ] ],
+    [ "keypad1:C4", "esp:32", "purple", [ "v0" ] ],
+    [ "servo1:GND", "esp:GND.2", "#8f4814", [ "h-172.8", "v38.4" ] ],
+    [ "servo1:V+", "esp:5V", "#8f4814", [ "h-163.2", "v230.5", "h-172.95" ] ],
+    [ "servo1:PWM", "esp:18", "#8f4814", [ "h-153.6", "v96.2" ] ],
+    [ "led1:A", "r2:1", "red", [ "h-38.4", "v-38.4" ] ],
+    [ "r2:2", "esp:2", "red", [ "h-18", "v-28.8" ] ],
+    [ "led1:C", "esp:GND.3", "red", [ "h38", "v-105.6", "h-249.6", "v-9.6" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:4", "green", [ "h-58.8", "v-230.4" ] ],
+    [ "led2:C", "esp:GND.3", "green", [ "h-66.8", "v-48" ] ]
+  ],
+  "dependencies": {}
+}
